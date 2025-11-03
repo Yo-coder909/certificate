@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Data Detective Certificate Generator</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #f0f6ff;
+      margin: 0;
+      height: 100vh;
+      text-align: center;
+    }
+
+    #form {
+      text-align: center;
+    }
+
+    input {
+      padding: 10px;
+      font-size: 18px;
+      width: 280px;
+      margin-bottom: 20px;
+      border: 2px solid #0056d2;
+      border-radius: 8px;
+      outline: none;
+    }
+
+    button {
+      background: #0056d2;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #003c99;
+    }
+
+    #certificate {
+      display: none;
+      text-align: center;
+      background: white;
+      padding: 50px;
+      border: 8px solid #1a1a1a;
+      width: 850px;
+      position: relative;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 38px;
+      color: #1a1a1a;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: 26px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    #name {
+      font-size: 42px;
+      font-weight: bold;
+      color: #0056d2;
+      margin: 25px 0;
+    }
+
+    #praise {
+      font-size: 18px;
+      color: #333;
+      margin-top: 20px;
+      padding: 0 40px;
+      font-style: italic;
+    }
+
+    p {
+      font-size: 18px;
+      color: #444;
+    }
+
+    #logo {
+      width: 120px;
+      position: absolute;
+      top: 20px;
+      left: 20px;
+    }
+
+    #signature {
+      width: 150px;
+      position: absolute;
+      bottom: 40px;
+      right: 70px;
+    }
+
+    #footer {
+      margin-top: 80px;
+      font-size: 14px;
+      color: #777;
+    }
+
+    #event-title {
+      color: #0056d2;
+      font-size: 28px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="form">
+    <h2>🕵️‍♂️ Data Detective 2025 Certificate Generator 🕵️‍♀️</h2>
+    <p>Enter your full name to receive your participation certificate:</p>
+    <input type="text" id="participantName" placeholder="Your full name" />
+    <br />
+    <button onclick="generateCertificate()">Generate Certificate</button>
+  </div>
+
+  <div id="certificate">
+    <img id="logo" src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_TV_2023.svg" alt="Logo" />
+    <h1>Certificate of Participation</h1>
+    <p>This certifies that</p>
+    <div id="name"></div>
+    <p>has successfully participated in</p>
+    <div id="event-title">Data Detective 2025</div>
+    <p>Issued on <span id="date"></span></p>
+
+    <div id="praise">
+      Recognized for showcasing exceptional analytical thinking, keen observation, and data interpretation skills —  
+      truly embodying the spirit of a Data Detective. Your ability to uncover insights and connect the dots is commendable!
+    </div>
+
+    <img id="signature" src="https://upload.wikimedia.org/wikipedia/commons/2/2c/Signature_example.svg" alt="Signature" />
+    <button onclick="downloadCertificate()">Download Certificate</button>
+    <div id="footer">© 2025 Data Detective Initiative | All Rights Reserved</div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script>
+    function generateCertificate() {
+      const nameInput = document.getElementById("participantName").value.trim();
+      if (!nameInput) {
+        alert("Please enter your name!");
+        return;
+      }
+      document.getElementById("name").innerText = nameInput;
+      document.getElementById("date").innerText = new Date().toLocaleDateString();
+      document.getElementById("form").style.display = "none";
+      document.getElementById("certificate").style.display = "block";
+    }
+
+    function downloadCertificate() {
+      html2canvas(document.getElementById("certificate")).then(canvas => {
+        const link = document.createElement("a");
+        link.download = "Data_Detective_Certificate.png";
+        link.href = canvas.toDataURL();
+        link.click();
+      });
+    }
+  </script>
+</body>
+</html>
